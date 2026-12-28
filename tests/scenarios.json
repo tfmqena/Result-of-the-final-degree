@@ -1,0 +1,1143 @@
+[
+{
+"code": "FA20269001",
+"name": "أحمد محمد علي",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 98,
+"max": 100,
+"parts": [
+20,
+29,
+49
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 94,
+"max": 100,
+"parts": [
+19,
+28,
+47
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 90,
+"max": 100,
+"parts": [
+18,
+27,
+45
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 85,
+"max": 100,
+"parts": [
+17,
+25,
+43
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 82,
+"max": 100,
+"parts": [
+16,
+24,
+42
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 77,
+"max": 100,
+"parts": [
+15,
+23,
+39
+]
+}
+]
+},
+{
+"code": "FA20269002",
+"name": "منة الله حسن",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 74,
+"max": 100,
+"parts": [
+15,
+22,
+37
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 72,
+"max": 100,
+"parts": [
+14,
+21,
+37
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 68,
+"max": 100,
+"parts": [
+14,
+20,
+34
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 65,
+"max": 100,
+"parts": [
+13,
+19,
+33
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 62,
+"max": 100,
+"parts": [
+12,
+18,
+32
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 55,
+"max": 100,
+"parts": [
+11,
+16,
+28
+]
+}
+]
+},
+{
+"code": "FA20269003",
+"name": "محمود عبد الرحيم",
+"level": "الفرقة الأولى",
+"payment": "Unpaid",
+"hold": "PAYMENT",
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": null,
+"max": 100
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": null,
+"max": 100
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": null,
+"max": 100
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": null,
+"max": 100
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": null,
+"max": 100
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": null,
+"max": 100
+}
+]
+},
+{
+"code": "FA20269004",
+"name": "سلمى خالد إبراهيم",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 96,
+"max": 100,
+"parts": [
+19,
+28,
+49
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 94,
+"max": 100,
+"parts": [
+19,
+28,
+47
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 91,
+"max": 100,
+"parts": [
+18,
+27,
+46
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 86,
+"max": 100,
+"parts": [
+17,
+25,
+44
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 82,
+"max": 100,
+"parts": [
+16,
+24,
+42
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 81,
+"max": 100,
+"parts": [
+16,
+24,
+41
+]
+}
+]
+},
+{
+"code": "FA20269005",
+"name": "يوسف طارق حسين",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 85,
+"max": 100,
+"parts": [
+17,
+25,
+43
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 79,
+"max": 100,
+"parts": [
+16,
+23,
+40
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 77,
+"max": 100,
+"parts": [
+15,
+23,
+39
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 74,
+"max": 100,
+"parts": [
+15,
+22,
+37
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 72,
+"max": 100,
+"parts": [
+14,
+21,
+37
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 71,
+"max": 100,
+"parts": [
+14,
+21,
+36
+]
+}
+]
+},
+{
+"code": "FA20269006",
+"name": "نورهان سامي فؤاد",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 78,
+"max": 100,
+"parts": [
+16,
+23,
+39
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 76,
+"max": 100,
+"parts": [
+15,
+22,
+39
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 69,
+"max": 100,
+"parts": [
+14,
+20,
+35
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 67,
+"max": 100,
+"parts": [
+13,
+20,
+34
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 63,
+"max": 100,
+"parts": [
+13,
+18,
+32
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 62,
+"max": 100,
+"parts": [
+12,
+18,
+32
+]
+}
+]
+},
+{
+"code": "FA20269007",
+"name": "كريم أشرف منصور",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 86,
+"max": 100,
+"parts": [
+17,
+25,
+44
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 84,
+"max": 100,
+"parts": [
+17,
+25,
+42
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 82,
+"max": 100,
+"parts": [
+16,
+24,
+42
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 78,
+"max": 100,
+"parts": [
+16,
+23,
+39
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 77,
+"max": 100,
+"parts": [
+15,
+23,
+39
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 48,
+"max": 100,
+"parts": [
+10,
+14,
+24
+]
+}
+]
+},
+{
+"code": "FA20269008",
+"name": "مصطفى عادل رمضان",
+"level": "الفرقة الأولى",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 85,
+"max": 100,
+"parts": [
+17,
+25,
+43
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 75,
+"max": 100,
+"parts": [
+15,
+22,
+38
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 74,
+"max": 100,
+"parts": [
+15,
+22,
+37
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 73,
+"max": 100,
+"parts": [
+15,
+21,
+37
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 52,
+"max": 100,
+"parts": [
+10,
+15,
+27
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 41,
+"max": 100,
+"parts": [
+8,
+12,
+21
+]
+}
+]
+},
+{
+"code": "FA20269009",
+"name": "هاجر محمود زكي",
+"level": "الفرقة الثانية",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "المحاسبة المتوسطة",
+"hours": 3,
+"score": 82,
+"max": 100,
+"parts": [
+16,
+24,
+42
+]
+},
+{
+"subject": "إدارة التسويق",
+"hours": 3,
+"score": 85,
+"max": 100,
+"parts": [
+17,
+25,
+43
+]
+},
+{
+"subject": "نظم المعلومات الإدارية",
+"hours": 3,
+"score": 77,
+"max": 100,
+"parts": [
+15,
+23,
+39
+]
+},
+{
+"subject": "الذكاء الاصطناعي",
+"hours": 3,
+"status": "blocked",
+"reason": "ADMIN",
+"score": null,
+"max": 100
+},
+{
+"subject": "الإحصاء",
+"hours": 2,
+"status": "blocked",
+"reason": "",
+"score": null,
+"max": 100
+}
+]
+},
+{
+"code": "FA20269010",
+"name": "عمر وليد صلاح",
+"level": "الفرقة الأولى",
+"payment": "Unpaid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 83,
+"max": 100,
+"parts": [
+17,
+24,
+42
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 81,
+"max": 100,
+"parts": [
+16,
+24,
+41
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 79,
+"max": 100,
+"parts": [
+16,
+23,
+40
+]
+},
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 86,
+"max": 100,
+"parts": [
+17,
+25,
+44
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 76,
+"max": 100,
+"parts": [
+15,
+22,
+39
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 74,
+"max": 100,
+"parts": [
+15,
+22,
+37
+]
+}
+]
+},
+{
+"code": "FA20269011",
+"name": "آية حسام الدين",
+"level": "الفرقة الثانية",
+"payment": "Unpaid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "المحاسبة المتوسطة",
+"hours": 3,
+"score": 84,
+"max": 100,
+"parts": [
+17,
+25,
+42
+]
+},
+{
+"subject": "إدارة التسويق",
+"hours": 3,
+"score": 90,
+"max": 100,
+"parts": [
+18,
+27,
+45
+]
+},
+{
+"subject": "نظم المعلومات الإدارية",
+"hours": 3,
+"status": "blocked",
+"reason": "PAYMENT",
+"score": null,
+"max": 100
+},
+{
+"subject": "الذكاء الاصطناعي",
+"hours": 3,
+"status": "blocked",
+"reason": "PAYMENT",
+"score": null,
+"max": 100
+},
+{
+"subject": "الإحصاء",
+"hours": 2,
+"score": 81,
+"max": 100,
+"parts": [
+16,
+24,
+41
+]
+}
+]
+},
+{
+"code": "FA20269012",
+"name": "محمد ناصر جابر",
+"level": "الفرقة الثانية",
+"payment": "Unpaid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "المحاسبة المتوسطة",
+"hours": 3,
+"score": 62,
+"max": 100,
+"parts": [
+12,
+18,
+32
+]
+},
+{
+"subject": "إدارة التسويق",
+"hours": 3,
+"score": 55,
+"max": 100,
+"parts": [
+11,
+16,
+28
+]
+},
+{
+"subject": "نظم المعلومات الإدارية",
+"hours": 3,
+"score": 66,
+"max": 100,
+"parts": [
+13,
+19,
+34
+]
+},
+{
+"subject": "الذكاء الاصطناعي",
+"hours": 3,
+"status": "blocked",
+"reason": "PAYMENT",
+"score": null,
+"max": 100
+},
+{
+"subject": "الإحصاء",
+"hours": 2,
+"score": 44,
+"max": 100,
+"parts": [
+9,
+13,
+22
+]
+}
+]
+},
+{
+"code": "FA20269013",
+"name": "فاطمة علاء شوقي",
+"level": "الفرقة الثانية",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 83,
+"max": 100,
+"parts": [
+17,
+24,
+42
+]
+},
+{
+"subject": "المحاسبة المتوسطة",
+"hours": 3,
+"score": 80,
+"max": 100,
+"parts": [
+16,
+24,
+40
+]
+},
+{
+"subject": "إدارة التسويق",
+"hours": 3,
+"score": 86,
+"max": 100,
+"parts": [
+17,
+25,
+44
+]
+},
+{
+"subject": "نظم المعلومات الإدارية",
+"hours": 3,
+"score": 79,
+"max": 100,
+"parts": [
+16,
+23,
+40
+]
+},
+{
+"subject": "الذكاء الاصطناعي",
+"hours": 3,
+"score": 90,
+"max": 100,
+"parts": [
+18,
+27,
+45
+]
+},
+{
+"subject": "الإحصاء",
+"hours": 2,
+"score": 75,
+"max": 100,
+"parts": [
+15,
+22,
+38
+]
+}
+],
+"history": [
+{
+"term": "الفصل الدراسي الأول 2025/2026",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 78,
+"max": 100,
+"parts": [
+16,
+23,
+39
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 82,
+"max": 100,
+"parts": [
+16,
+24,
+42
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 74,
+"max": 100,
+"parts": [
+15,
+22,
+37
+]
+}
+]
+},
+{
+"term": "الفصل الدراسي الثاني 2025/2026",
+"grades": [
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 85,
+"max": 100,
+"parts": [
+17,
+25,
+43
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 76,
+"max": 100,
+"parts": [
+15,
+22,
+39
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 50,
+"max": 100,
+"parts": [
+10,
+15,
+25
+]
+}
+]
+}
+]
+},
+{
+"code": "FA20269014",
+"name": "إسلام رأفت عثمان",
+"level": "الفرقة الثانية",
+"payment": "Paid",
+"hold": null,
+"demo": true,
+"mode": "final",
+"grades": [
+{
+"subject": "المحاسبة المتوسطة",
+"hours": 3,
+"score": 77,
+"max": 100,
+"parts": [
+15,
+23,
+39
+]
+},
+{
+"subject": "إدارة التسويق",
+"hours": 3,
+"score": 82,
+"max": 100,
+"parts": [
+16,
+24,
+42
+]
+},
+{
+"subject": "نظم المعلومات الإدارية",
+"hours": 3,
+"score": 73,
+"max": 100,
+"parts": [
+15,
+21,
+37
+]
+},
+{
+"subject": "الذكاء الاصطناعي",
+"hours": 3,
+"score": null,
+"max": 100,
+"status": "ungraded"
+},
+{
+"subject": "الإحصاء",
+"hours": 2,
+"score": 84,
+"max": 100,
+"parts": [
+17,
+25,
+42
+]
+}
+],
+"history": [
+{
+"term": "الفصل الدراسي الأول 2025/2026",
+"grades": [
+{
+"subject": "مبادئ المحاسبة",
+"hours": 3,
+"score": 72,
+"max": 100,
+"parts": [
+14,
+21,
+37
+]
+},
+{
+"subject": "مبادئ الإدارة",
+"hours": 3,
+"score": 58,
+"max": 100,
+"parts": [
+12,
+17,
+29
+]
+},
+{
+"subject": "الاقتصاد",
+"hours": 3,
+"score": 75,
+"max": 100,
+"parts": [
+15,
+22,
+38
+]
+}
+]
+},
+{
+"term": "الفصل الدراسي الثاني 2025/2026",
+"grades": [
+{
+"subject": "الحاسب الآلي",
+"hours": 3,
+"score": 81,
+"max": 100,
+"parts": [
+16,
+24,
+41
+]
+},
+{
+"subject": "اللغة الإنجليزية",
+"hours": 3,
+"score": 74,
+"max": 100,
+"parts": [
+15,
+22,
+37
+]
+},
+{
+"subject": "الرياضيات",
+"hours": 3,
+"score": 77,
+"max": 100,
+"parts": [
+15,
+23,
+39
+]
+}
+]
+}
+]
+}
+]

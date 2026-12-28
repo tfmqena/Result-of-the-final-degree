@@ -1,0 +1,32 @@
+/* First page: photos of the institute drop in like prints, then the message */
+body{margin:0;background:#ffd58a}
+.joy{--ink:#12275a;position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);padding:20px 22px 30px;
+background:radial-gradient(70% 60% at 50% 30%,#fff6dc 0,#ffe9b5 45%,transparent 100%),linear-gradient(160deg,#ffc777,#ffdf9e 45%,#ffb9a0)}
+.mark{position:absolute;top:22px;right:max(22px,calc((100vw - 1320px)/2));width:84px;height:84px;padding:6px;border-radius:24px;background:#fff;box-shadow:0 8px 24px #a3521c33;object-fit:contain;z-index:3}
+.prints{--h:clamp(190px,min(43vh,31vw),430px);display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--h) + 46px)}
+.prints figure{margin:0;flex:none;background:#fff;padding:clamp(6px,.8vw,11px);border-radius:14px;box-shadow:0 18px 40px #7a3a1242;transition:rotate .35s,translate .35s}
+.prints img{display:block;border-radius:6px;object-fit:cover;height:calc(var(--h)*.86);width:auto;aspect-ratio:4/3}
+.prints .p1{margin-left:-26px}.prints .p3{margin-right:-26px}
+.p1{rotate:4deg;animation:drop .9s cubic-bezier(.2,1.1,.4,1) both}
+.p2{z-index:2;rotate:-1.5deg;animation:drop .9s .5s cubic-bezier(.2,1.1,.4,1) both}.prints .p2 img{height:calc(var(--h)*.94);aspect-ratio:4/5;object-position:60% 20%}
+.p3{rotate:-5deg;animation:drop .9s .25s cubic-bezier(.2,1.1,.4,1) both}
+.prints figure:hover{rotate:0deg;translate:0 -6px;z-index:3}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) scale(1.08)}}
+.say{margin-top:clamp(12px,2.6vh,28px);max-width:1200px}
+.joy h1{color:var(--ink);font-weight:900;margin:0}.joy h1 span{display:block}
+.joy .one{font-size:clamp(1.25rem,2.4vw,1.9rem);font-weight:700;line-height:1.7;text-wrap:balance;animation:in .8s 1s ease both}
+.joy .two{font-size:clamp(1.95rem,4.6vw,3.7rem);line-height:1.4;text-wrap:balance;animation:in .8s 1.35s ease both}.joy h1 .em{display:inline-block;white-space:nowrap;color:#c23d0c}
+.ready{margin-top:clamp(14px,2.6vh,26px);min-height:62px;padding:10px 44px;border:0;border-radius:99px;background:#c93f0d;color:#fff;font-size:1.28rem;font-weight:800;box-shadow:0 12px 30px #a8380e66;animation:in .8s 1.7s ease both}
+.ready:hover{background:#ad340a;color:#fff;transform:translateY(-2px);box-shadow:0 16px 36px #a8380e80}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.confetti{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(to right,#000 12%,transparent 24%,transparent 76%,#000 88%);mask:linear-gradient(to right,#000 12%,transparent 24%,transparent 76%,#000 88%)}.confetti i{position:absolute;top:-24px;width:var(--s);height:var(--s);background:var(--c);border-radius:var(--r);opacity:.85;animation:fall var(--d) var(--w) linear infinite}
+@keyframes fall{to{transform:translate(var(--x),calc(100vh + 60px)) rotate(540deg)}}
+/* leaving: the light fills the screen */
+.joy:after{content:"";position:fixed;z-index:9;left:50%;bottom:12%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff6dc;transform:scale(0);pointer-events:none;transition:transform .6s ease-in}.joy.go:after{transform:scale(320)}
+@media(min-width:900px){.joy .two{white-space:nowrap}}
+/* phones: the two buildings behind, the student in front */
+@media(max-width:700px){.mark{position:static;width:70px;height:70px;border-radius:20px;margin-bottom:10px}.prints{position:relative;height:min(86vw,46svh);max-width:430px}.prints figure{position:absolute}.prints img{height:auto;width:min(56vw,250px)}
+.prints .p1{top:0;right:0;margin:0}.prints .p3{top:9%;left:0;margin:0}.prints .p2{bottom:0;left:0;right:0;margin-inline:auto;width:fit-content}.prints .p2 img{width:min(42vw,22svh);height:auto}.ready{width:100%;max-width:340px}}
+/* phones on their side */
+@media(max-height:520px) and (min-width:701px){.joy{flex-direction:row;gap:24px}.mark{display:none}.prints{width:46%;--h:52vh;flex:none}.p2{display:none}.prints img{height:calc(var(--h)*.7)}.joy .one{font-size:1.05rem}.joy .two{font-size:1.6rem;white-space:normal}.say{margin:0}.ready{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.joy *,.joy:after{animation:none!important;transition:none!important}.confetti{display:none}}
