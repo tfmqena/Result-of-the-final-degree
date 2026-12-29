@@ -7,13 +7,13 @@ const list=(rows,f)=>`<ul>${rows.map(r=>`<li>${f(r)}</li>`).join('')}</ul>`;
 const pctText=v=>(Math.round(v*100)/100)+'%';
 // Each condition is checked on its own, so one warning can never hide another.
 function notices(r){const P=policy(),t=P.targetGpa.toFixed(1),N=[],add=(tone,icon,title,html,id)=>N.push({tone,icon,title,html,id});
-if(r.failed.length)add('red','book-open',r.failed.length===1?'أوبس! عندك مادة محتاجة منك تركيز شوية 😅':'خلينا نلحق الموضوع ❤️',
+if(r.level==='attention')add('danger','triangle-alert','خد بالك! معدلك في منطقة الخطر',
+`<p class="lead-p">معدلك <b class="ltr">${fmt(r.cgpa)}</b>، تحت الـ <b class="ltr">${t}</b>.</p><p>ده مش رقم عادي يعدّي. لو فضلت على كده، موقفك الدراسي كله ممكن يتأثر، وكل فصل بيعدّي بيخلي رفع المعدل أصعب.</p>
+<ul class="tips"><li>روح لمرشدك الأكاديمي الأسبوع ده، متأجلهاش</li><li>حدّد المواد اللي وقّعت معدلك</li><li>اسأل عن فرص تحسين التقدير</li></ul><p><b>لسه تقدر تلحق نفسك، بس لازم تتحرك من النهارده.</b></p>`,'gpa');
+if(r.failed.length)add('red','book-open',r.level==='attention'?(r.failed.length===1?'عندك مادة رسوب لازم تلحقها':'عندك مواد رسوب لازم تلحقها'):r.failed.length===1?'أوبس! عندك مادة محتاجة منك تركيز شوية 😅':'خلينا نلحق الموضوع ❤️',
 `<p>عندك <b>${subjects(r.failed.length)}</b> تحت حد النجاح:</p>${list(r.failed,g=>`${nameTerm(g)}: <b class="ltr">${pctText(g.pct)} · ${esc(g.letter)}</b>${g.nofinal?' (غياب عن النهائي)':''}`)}
 <p>حاول متأجلش الموضوع، لأن المواد اللي بتتساب ممكن تأخر تقدمك الدراسي. اسأل شؤون الطلاب عن إمكانية تسجيل ${r.failed.length===1?'المادة دي':'المواد دي'} في الفصل الصيفي عشان تلحق تحسن موقفك الدراسي.</p>
 <div class="acts"><button class="main" data-ask="summer"><i data-lucide="calendar-check"></i> راجع إمكانية تسجيل المواد في الصيف</button></div>`,'failed');
-if(r.level==='attention')add('red','trending-up','معدلك محتاج شوية اهتمام ❤️',
-`<p>لاحظنا إن الـ GPA التراكمي بتاعك <b>${fmt(r.cgpa)}</b>، يعني أقل من ${t}. محتاج ترفعه لحد ${t} على الأقل، فركّز أكتر في المواد الجاية عشان تحافظ على موقفك الأكاديمي.</p><p>متستناش لآخر الترم، حاول تبدأ من دلوقتي!</p>
-<ul class="tips"><li>ركّز في المواد الجاية</li><li>حدّد المواد اللي تقديرها منخفض</li><li>كلّم مرشدك الأكاديمي</li><li>اسأل عن فرص تحسين التقدير</li><li>تابع معدلك التراكمي كل ترم</li></ul>`,'gpa');
 if(r.unpaid)add('orange','wallet','خد بالك! فيه مستحقات مالية لسه متسددتش',
 `<p>راجع حساباتك أو شؤون الطلاب عشان تتأكد من المبلغ المطلوب وحالة السداد.</p>`,'unpaid');
 if(r.blocked.length)add('gray','lock',r.blocked.length===1?'عندك مادة محجوبة حالياً 🔒':`عندك ${r.blocked.length===2?'مادتين محجوبتين':subjects(r.blocked.length)+' محجوبة'} حالياً 🔒`,

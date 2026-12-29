@@ -11,14 +11,14 @@ for(const[n,c,e]of[
 ['2  GPA 2.5, no fails','FA20269005',[2.5,2.5,0,0,false,'good']],
 ['3  GPA 1.8, no fails','FA20269006',[1.8,1.8,0,0,false,'gpa']],
 ['4  one failed subject, GPA 2.5','FA20269007',[2.5,2.5,1,0,false,'failed']],
-['5/6 GPA 1.7 + two fails','FA20269008',[1.7,1.7,2,0,false,'failed+gpa']],
+['5/6 GPA 1.7 + two fails','FA20269008',[1.7,1.7,2,0,false,'gpa+failed']],
 ['7  blocked subjects only','FA20269009',[3,3,0,2,false,'blocked+excellent']],
-['8  unpaid, result visible','FA20269010',[2.83,2.83,0,0,true,'unpaid+good']],
-['9  blocked + unpaid','FA20269011',[3.38,3.38,0,2,true,'unpaid+blocked+excellent']],
-['10 low + fails + blocked + unpaid','FA20269012',[0.63,0.63,2,1,true,'failed+gpa+unpaid+blocked']],
+['8  unpaid = whole result withheld','FA20269010',[null,null,0,6,true,'unpaid+blocked']],
+['9  blocked + unpaid','FA20269011',[null,null,0,5,true,'unpaid+blocked']],
+['10 low + fails + blocked + unpaid','FA20269012',[null,null,0,5,true,'unpaid+blocked']],
 ['11 whole result on hold','FA20269003',[null,null,0,6,true,'unpaid+blocked']],
 ['12 existing sample 1','FA20269001',[3.45,3.45,0,0,false,'excellent']],
-['13 existing sample 2','FA20269002',[1.38,1.38,1,0,false,'failed+gpa']],
+['13 existing sample 2','FA20269002',[1.38,1.38,1,0,false,'gpa+failed']],
 ['14 repeated subject counted once','FA20269013',[2.9,2.99,0,0,false,'good']],
 ['15 old fail + ungraded subject','FA20269014',[2.33,2.78,1,0,false,'failed+missing']]])eq(n,run(c),e);
 const d13=()=>T.calc(find('FA20269013'));
@@ -43,4 +43,5 @@ eq('grade name limits',[4,3.7,3.69,3,2.99,2,1.99,1,0.99,0].map(T.gpaName),['Exce
 eq('absent from the final = F whatever the coursework',(()=>{const r=T.calc({mode:'final',payment:'Paid',grades:[{subject:'a',score:50,max:100,hours:3,parts:[20,30,0],status:'nofinal'}]});return[r.cgpa,r.failed.length]})(),[0,1]);
 eq('the site file has totals only, no breakdown',S.flatMap(s=>s.grades).filter(g=>g.parts).length,0);
 eq('every subject has credit hours',S.flatMap(s=>s.grades).filter(g=>!(g.hours>0)).length,0);
+eq('every unpaid student is withheld with no marks in the site file',S.filter(s=>s.payment!=='Paid'&&(!T.calc(s).hold||s.grades.some(g=>g.score!=null))).length,0);
 console.log(`\n${ok} passed, ${bad} failed`);process.exit(bad?1:0);

@@ -21,7 +21,7 @@ const last=a=>a[a.length-1],one=a=>mode==='best'?a.reduce((b,r)=>r.points>b.poin
 return{counted:[...m.values()].flatMap(a=>mode==='all'?a:[one(a)]),standing:[...m.values()].map(one)}}
 // GPA = Σ(points × hours) / Σ(hours). If any counted subject has no hours, all weigh the same.
 function gpaOf(rows){if(!rows.length)return null;const w=rows.every(r=>r.hours>0)?r=>r.hours:()=>1,h=rows.reduce((a,r)=>a+w(r),0);return r2(rows.reduce((a,r)=>a+r.points*w(r),0)/h)}
-function calc(st){const P=policy(),mid=isMid(st),hold=st.hold||null;
+function calc(st){const P=policy(),mid=isMid(st),hold=holdOf(st);
 const rows=st.grades.map(g=>row(g,mid,hold,null)),past=(st.history||[]).map(t=>{const r=t.grades.map(g=>row(g,false,hold,t.term));return{term:t.term,rows:r,gpa:gpaOf(attempts(r,P.repeat).counted)}});
 const every=[...past.flatMap(t=>t.rows),...rows],{counted,standing}=attempts(every,P.repeat);
 const scored=rows.filter(r=>r.score!=null),sum=k=>scored.reduce((a,r)=>a+r[k],0),total=sum('score'),max=sum('max'),pct=max?total/max*100:null;

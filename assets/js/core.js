@@ -4,14 +4,16 @@ const SCALE=[[97,'A+',4],[93,'A',4],[89,'A-',3.7],[84,'B+',3.3],[81,'B',3],[76,'
 function migrate(db){if(!db||db.schema===2)return db;
 return{...db,schema:2,students:db.students.map(({fin,...s})=>fin===undefined?s:{...s,payment:fin==='CLEARED'?'Paid':'Unpaid',hold:fin==='CLEARED'?null:'PAYMENT'})}}
 const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
-let DB=migrate(SEED);try{const s=store.get('tfm8');if(s)DB=migrate(JSON.parse(s))}catch(e){}
-const save=()=>{if(!store.set('tfm8',JSON.stringify(DB)))alert('تعذر الحفظ في المتصفح')};
+let DB=migrate(SEED);try{const s=store.get('tfm9');if(s)DB=migrate(JSON.parse(s))}catch(e){}
+const save=()=>{if(!store.set('tfm9',JSON.stringify(DB)))alert('تعذر الحفظ في المتصفح')};
 // GPA grade names; the regulations sheet of the workbook replaces them on import.
 const NAMES=[[3.7,'Excellent'],[3,'Very Good'],[2,'Good'],[1,'Pass'],[0,'Weak']];
 // Workbooks written before the English names still show English.
 const EN={'ممتاز':'Excellent','جيد جداً':'Very Good','جيد':'Good','مقبول':'Pass','ضعيف':'Weak'};
 const gpaName=v=>{if(v==null)return null;const n=((DB.names||NAMES).find(n=>v>=n[0])||[0,'—'])[1];return EN[n]||n};
 const policy=()=>({...CONFIG.policy,...DB.policy});
+// Fixed rule: an unpaid student's whole result is withheld, whatever the data file says.
+const holdOf=s=>s.payment!=='Paid'?'PAYMENT':s.hold||null;
 // Everyone who can be opened: test students (demo) are hidden when showDemo is false.
 const visible=()=>DB.students.filter(s=>!s.demo||CONFIG.showDemo);
 // The institute's previous code (old) still opens the same student; the new code always wins.

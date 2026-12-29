@@ -10,17 +10,17 @@ O.removeAttribute('aria-busy');
 if(!code)msg('search','ابدأ بحث جديد','مفيش نتيجة مفتوحة دلوقتي. اكتب كود الطالب من الصفحة الرئيسية.');
 else if(!DB.published&&!preview)msg('clock','النتيجة لسه ما اتعلنتش','تابعنا، وأول ما النتائج تتنشر هتقدر تشوفها من هنا.');
 else if(!st)msg('user-x','مش لاقيين الكود ده','راجع كود الطالب وحاول مرة تانية، أو اسأل شؤون الطلاب.');
-else if(st.hold)held(st);
+else if(holdOf(st))held(st);
 else render(st,calc(st));
 
 // Withheld result: no marks, no subjects, no GPA. Only where to go.
-function held(st){const pay=st.hold==='PAYMENT';document.title='النتيجة محجوبة | معاهد TFM قنا';
+function held(st){const pay=holdOf(st)==='PAYMENT';document.title='النتيجة محجوبة | معاهد TFM قنا';
 O.innerHTML=`<section class="card state heldbox"><i data-lucide="lock"></i><p class="who-held"><b>${esc(st.name)}</b><bdi>${esc(st.code)}</bdi></p><h1>نتيجتك محجوبة حالياً</h1><p>${pay?'توجّه للحسابات في المعهد عشان تسدد المستحقات، وبعدها نتيجتك هتظهر هنا.':'توجّه لشؤون الطلاب عشان تعرف السبب والخطوة المطلوبة.'}</p><button class="primary" id="again"><i data-lucide="search"></i> بحث جديد</button></section>`;$('again').onclick=newSearch;icons()}
 
 function render(st,r){const P=policy(),ic=n=>`<i data-lucide="${n}"></i>`,badge=(c,i,t)=>`<span class="badge ${c}">${ic(i)}${t}</span>`,dash='—';
 const pay=r.unpaid?['warnb','circle-alert','غير مسدد']:['ok','circle-check','مسدد'];
 const ST={passed:['ok','check','ناجح'],failed:['bad','x','راسب'],blocked:['warnb','lock','محجوبة'],absent:['','user-x','غائب'],ungraded:['','clock','لم تُرصد'],recorded:['info','clipboard-check','مرصودة']};
-const LV={excellent:['ok','award'],good:['info','thumbs-up'],attention:['bad','trending-up','المعدل محتاج اهتمام']};
+const LV={excellent:['ok','award'],good:['info','thumbs-up'],attention:['bad','trending-up','المعدل في منطقة الخطر']};
 const conds=[r.level&&badge(LV[r.level][0],LV[r.level][1],'التقدير التراكمي: <span class="ltr">'+esc(r.cumName)+'</span>'),r.level==='attention'&&badge(...LV.attention),r.failed.length&&badge('bad','book-open','مواد رسوب: '+r.failed.length),r.blocked.length&&badge('warnb','lock','مواد محجوبة: '+r.blocked.length),r.missing.length&&badge('','clock','نتيجة غير مكتملة'),!r.level&&badge('','clock',r.mid?'أعمال منتصف الفصل':'المعدل لم يُحسب بعد')].filter(Boolean).join('');
 const maxPts=(DB.scale||SCALE).reduce((a,g)=>Math.max(a,g[2]),0);
 const N=notices(r),R=recommend(r),nf=r.graded&&!r.mid,title=r.mid?'نتيجة منتصف الفصل':'نتيجتك الدراسية';
@@ -50,7 +50,7 @@ O.innerHTML=`<section class="who"><div class="id"><p class="kind">${title}</p><h
 <div class="gauge">${ring}<p><b>${r.mid?'إجمالي منتصف الفصل':'المعدل التراكمي'}</b>${ringNote}</p></div></section>
 <section class="sum" aria-label="ملخص النتيجة" style="--n:${tiles.length}">${tiles.join('')}</section>
 <div class="cols">
-${N.length?`<aside class="notes" aria-label="تنبيهات ونصايح">${N.some(n=>n.tone==='red'||n.tone==='orange')?'<h2>محتاج تاخد بالك من</h2>':''}${N.map(note).join('')}</aside>`:''}
+${N.length?`<aside class="notes" aria-label="تنبيهات ونصايح">${N.some(n=>n.tone==='danger'||n.tone==='red'||n.tone==='orange')?'<h2>محتاج تاخد بالك من</h2>':''}${N.map(note).join('')}</aside>`:''}
 <div class="mainc"><section class="panel"><header><h2>نتائج المواد</h2><span>${subjects(r.rows.length)}</span></header>${table(r.rows,r.mid)}
 <div class="strip">${totals.map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('')}</div></section>
 ${R?note({tone:'blue',icon:'lightbulb',id:'tips',...R}):''}
@@ -71,7 +71,7 @@ try{if(!window.jspdf)await script('assets/vendor/jspdf.umd.min.js');if(typeof LO
 await Promise.all([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 28px Cairo','نتيجة'),document.fonts.load(w+' 28px Cairo','A1')]));
 const NAVY='#12275a',INK='#17233f',MUTE='#5a6782',LINE='#e1e6f0',ORANGE='#d94c12',GOLD='#f0c66a';
 const K={passed:['ناجح','#17693a','#e3f5ea'],failed:['راسب','#ad2438','#fdeaed'],blocked:['محجوبة','#94480a','#fff0dd'],absent:['غائب','#4d586e','#eceff5'],ungraded:['لم تُرصد','#4d586e','#eceff5'],recorded:['مرصودة','#1f4f9c','#e8f0fd']};
-const past=r.past.flatMap(t=>[{t:`${t.term} · المعدل ${fmt(t.gpa)}`},...t.rows]),cells=[...r.rows,...past],RH=86,W=1240,lines=[r.failed.length,r.level==='attention',r.blocked.length,r.unpaid,r.missing.length,r.mid,!r.failed.length&&r.cgpa!=null].filter(Boolean).length,H=Math.max(1754,1072+cells.length*RH+lines*38);
+const past=r.past.flatMap(t=>[{t:`${t.term} · المعدل ${fmt(t.gpa)}`},...t.rows]),cells=[...r.rows,...past],RH=86,W=1240,lines=[r.failed.length,r.level==='attention',r.level==='attention',r.blocked.length,r.unpaid,r.missing.length,r.mid,!r.failed.length&&r.cgpa!=null].filter(Boolean).length,H=Math.max(1754,1072+cells.length*RH+lines*38);
 const c=document.createElement('canvas'),x=c.getContext('2d');c.width=W*2;c.height=H*2;x.scale(2,2);x.textBaseline='middle';
 const box=(X,Y,w,h,rad,fill,shadow)=>{x.save();if(shadow){x.shadowColor='#12275a26';x.shadowBlur=40;x.shadowOffsetY=16}x.fillStyle=fill;x.beginPath();x.roundRect(X,Y,w,h,rad);x.fill();x.restore()};
 const tx=(t,X,Y,size,weight,col,{al='right',ltr=false,max}={})=>{x.direction=ltr?'ltr':'rtl';x.textAlign=al;x.fillStyle=col;let s=size;x.font=`${weight} ${s}px Cairo,Tahoma`;while(max&&x.measureText(t).width>max&&s>14)x.font=`${weight} ${--s}px Cairo,Tahoma`;x.fillText(t,X,Y)};
@@ -106,14 +106,14 @@ box(cols.state-56,m-20,112,40,20,bg);tx(lab,cols.state,m+1,20,700,fg,{al:'center
 y+=RH;if(i<cells.length-1){x.fillStyle=LINE;x.fillRect(90,y-1,1060,2)}});
 // closing message
 y+=54;const F=r.failed.length,says=[];
+if(r.level==='attention')says.push(`معدلك ${fmt(r.cgpa)}، تحت الـ ${o.target.toFixed(1)}. الوضع ده خطر على موقفك الدراسي، ومينفعش يتأجل.`,'روح لمرشدك الأكاديمي الأسبوع ده، وابدأ من النهارده.');
 if(F)says.push(`عندك ${subjects(F)} تحت حد النجاح. اسأل شؤون الطلاب عن إمكانية التسجيل في الفصل الصيفي.`);
-if(r.level==='attention')says.push(`معدلك محتاج يوصل لـ ${o.target.toFixed(1)} على الأقل. ابدأ من دلوقتي، ولسه قدامك فرصة.`);
 if(r.blocked.length)says.push(`عندك ${r.blocked.length===2?'مادتين محجوبتين':subjects(r.blocked.length)+' محجوبة'}، ومش داخلة في المعدل.`);
 if(r.unpaid)says.push('فيه مستحقات مالية لسه متسددتش، راجع الحسابات.');
 if(r.missing.length)says.push('فيه مواد لسه مالهاش درجة، ومش داخلة في المعدل.');
 if(r.mid)says.push('دي درجات منتصف الفصل، والتقدير بيظهر بعد الامتحان النهائي.');
-const good=!F&&(r.level==='excellent'||r.level==='good'),head=good?'برافو عليك! 🎉':F||r.level==='attention'?'خلينا نلحق الموضوع ❤️':'ملاحظات';if(good)says.unshift('مجهودك باين في نتيجتك، كمّل بنفس الحماس.');
-const mh=86+says.length*38;box(60,y,1120,mh,28,good?'#e3f5ea':'#fff4e6');tx(head,1140,y+42,29,900,good?'#17693a':'#94480a');says.forEach((s,i)=>tx(s,1140,y+86+i*38,22,600,INK,{max:1050}));
+const good=!F&&(r.level==='excellent'||r.level==='good'),danger=r.level==='attention',head=danger?'خد بالك! معدلك في منطقة الخطر ⚠️':good?'برافو عليك! 🎉':F?'خلينا نلحق الموضوع ❤️':'ملاحظات';if(good)says.unshift('مجهودك باين في نتيجتك، كمّل بنفس الحماس.');
+const mh=86+says.length*38;box(60,y,1120,mh,28,danger?'#a3162c':good?'#e3f5ea':'#fff4e6');tx(head,1140,y+42,29,900,danger?'#fff':good?'#17693a':'#94480a');says.forEach((s,i)=>tx(s,1140,y+86+i*38,22,600,danger?'#fff':INK,{max:1050}));
 // footer
 x.fillStyle=NAVY;x.fillRect(0,H-96,W,96);x.fillStyle=ORANGE;x.fillRect(0,H-102,W,6);tx('Be Ready... Achieve More',60,H-48,25,800,GOLD,{al:'left',ltr:true});
 const day=new Date().toLocaleDateString('en-GB');tx(`نسخة للاطلاع من بوابة النتائج · \u2066${day}\u2069${st.demo?' · بيانات تجريبية':''}`,1180,H-48,20,600,'#dfe6f5');
