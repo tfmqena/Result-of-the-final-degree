@@ -38,9 +38,9 @@ eq('every visible, unblocked subject has a mark',S.filter(s=>!s.hold).flatMap(s=
 eq('every visible student has semester and cumulative GPA',S.filter(s=>!s.hold).map(s=>T.calc(s)).filter(r=>r.termGpa==null||r.cgpa==null).length,0);
 eq('payment values',[...new Set([...S].map(s=>s.payment))].sort(),['Paid','Unpaid']);
 eq('old database format upgrades',T.migrate({students:[{code:'X',fin:'BLOCKED',grades:[]},{code:'Y',fin:'CLEARED',grades:[]}]}).students.map(s=>[s.payment,s.hold]),[['Unpaid','PAYMENT'],['Paid',null]]);
-eq('semester + cumulative grade names',['FA20269004','FA20269008','FA20269013'].map(c=>{const r=T.calc(find(c));return[r.termName,r.cumName]}),[['جيد جداً','جيد جداً'],['مقبول','مقبول'],['جيد','جيد']]);
-eq('grade name limits',[4,3.7,3.69,3,2.99,2,1.99,1,0.99,0].map(T.gpaName),['ممتاز','ممتاز','جيد جداً','جيد جداً','جيد','جيد','مقبول','مقبول','ضعيف','ضعيف']);
+eq('semester + cumulative grade names',['FA20269004','FA20269008','FA20269013'].map(c=>{const r=T.calc(find(c));return[r.termName,r.cumName]}),[['Very Good','Very Good'],['Pass','Pass'],['Good','Good']]);
+eq('grade name limits',[4,3.7,3.69,3,2.99,2,1.99,1,0.99,0].map(T.gpaName),['Excellent','Excellent','Very Good','Very Good','Good','Good','Pass','Pass','Weak','Weak']);
 eq('absent from the final = F whatever the coursework',(()=>{const r=T.calc({mode:'final',payment:'Paid',grades:[{subject:'a',score:50,max:100,hours:3,parts:[20,30,0],status:'nofinal'}]});return[r.cgpa,r.failed.length]})(),[0,1]);
-eq('parts add up to the total',S.flatMap(s=>[...s.grades,...(s.history||[]).flatMap(h=>h.grades)]).filter(g=>g.parts&&g.parts.reduce((a,b)=>a+b,0)!==g.score).length,0);
+eq('the site file has totals only, no breakdown',S.flatMap(s=>s.grades).filter(g=>g.parts).length,0);
 eq('every subject has credit hours',S.flatMap(s=>s.grades).filter(g=>!(g.hours>0)).length,0);
 console.log(`\n${ok} passed, ${bad} failed`);process.exit(bad?1:0);

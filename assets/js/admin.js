@@ -7,7 +7,7 @@ $('pub').textContent=DB.published?'إلغاء النشر':'نشر النتائج
 $('list').innerHTML='<thead><tr><th>الكود</th><th>الاسم</th><th>السداد</th><th>النتيجة</th><th>الفصلي</th><th>التراكمي</th><th>رسوب</th><th>محجوب</th><th></th></tr></thead><tbody>'+all.filter(x=>(x.code+x.name).toLowerCase().includes(q)).map(x=>{const r=calc(x);return`<tr><td>${esc(x.code)}</td><td>${esc(x.name)}${x.demo?' <span class="badge info">تجريبي</span>':''}</td><td><span class="badge ${r.unpaid?'warnb">غير مسدد':'ok">مسدد'}</span></td><td>${x.hold?`<span class="badge">${esc(holds[x.hold]||x.hold)}</span>`:'ظاهرة'}</td><td>${fmt(r.termGpa)}${r.termName?' · '+esc(r.termName):''}</td><td>${fmt(r.cgpa)}${r.cumName?' · '+esc(r.cumName):''}</td><td>${r.mid||!r.graded?'—':r.failed.length}</td><td>${r.blocked.length}</td><td><a href="result.html?preview=1&code=${encodeURIComponent(x.code)}">معاينة</a></td></tr>`}).join('')+'</tbody>';
 const P=policy();$('pTarget').value=P.targetGpa;$('pExc').value=P.excellentGpa;$('pPass').value=P.passPercent??'';$('pRep').value=P.repeat}
 ['pTarget','pExc','pPass','pRep'].forEach(id=>$(id).onchange=()=>{const t=+$('pTarget').value,e=+$('pExc').value,raw=$('pPass').value.trim(),p=raw===''?null:+raw;
-if(!(t>0&&t<=4&&e>t&&e<=4)||(p!==null&&!(p>=0&&p<=100))){$('rmsg').textContent='قيمة غير صالحة: لازم «ممتاز» يكون أعلى من المستهدف، والنسبة بين 0 و100. لم يتم الحفظ.';return}
+if(!(t>0&&t<=4&&e>t&&e<=4)||(p!==null&&!(p>=0&&p<=100))){$('rmsg').textContent='قيمة غير صالحة: لازم «Excellent» يكون أعلى من المستهدف، والنسبة بين 0 و100. لم يتم الحفظ.';return}
 DB.policy={...DB.policy,targetGpa:t,excellentGpa:e,passPercent:p,repeat:$('pRep').value};save();draw();$('rmsg').textContent='اتحفظت القواعد ✓'});
 $('q').oninput=draw;$('pub').onclick=()=>{DB.published=!DB.published;save();draw()};
 $('ap').onchange=()=>{const v=+$('ap').value;if(v>93&&v<=100){DB.aPlus=v;save()}draw()};
@@ -72,7 +72,7 @@ D.ondragover=e=>{e.preventDefault();D.classList.add('over')};D.ondragleave=()=>D
 const book=(sheets,name)=>{if(!window.XLSX)return alert('مكتبة Excel لم تُحمّل');const wb=XLSX.utils.book_new();for(const[n,r]of Object.entries(sheets))XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r),n);XLSX.writeFile(wb,name)};
 $('xls').onclick=()=>book({Results:DB.students.map(s=>{const r=calc(s);return{Student_Code:s.code,Student_Name:s.name,Payment_Status:s.payment,Result_Hold:s.hold||'NONE',Semester_GPA:r.termGpa??'',Semester_Grade:r.termName||'',CGPA:r.cgpa??'',Cumulative_Grade:r.cumName||'',Percentage:r.pct==null?'':r.pct.toFixed(2),General_Grade:r.general||'',Failed_Subjects:r.failed.length,Blocked_Subjects:r.blocked.length}})},'TFM_results.xlsx');
 // Blocked and unpublished grades are never written to the public file.
-const publicCopy=s=>{const f=g=>s.hold||g.status==='blocked'?{...g,score:null,parts:undefined}:g;return{...s,grades:s.grades.map(f),...(s.history?{history:s.history.map(t=>({...t,grades:t.grades.map(f)}))}:{})}};
+const publicCopy=s=>{const f=g=>({...g,parts:undefined,...(s.hold||g.status==='blocked'?{score:null}:{})});return{...s,grades:s.grades.map(f),...(s.history?{history:s.history.map(t=>({...t,grades:t.grades.map(f)}))}:{})}};
 // One student per line, so the file stays easy to search.
 const rows=o=>{const{students,...h}=o;return JSON.stringify(h).slice(0,-1)+',"students":[\n'+students.map(s=>JSON.stringify(s)).join(',\n')+'\n]}'};
 $('js').onclick=()=>{const out={...DB,students:DB.published?DB.students.map(publicCopy):[]},a=document.createElement('a');
